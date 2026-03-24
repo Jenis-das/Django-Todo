@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}New Task — Todo{% endblock %}
+
+{% block navbar %}
+<nav class="navbar">
+    <div class="container-fluid">
+        <span class="navbar-brand">todo<span class="dot">.</span></span>
+        <a href="/" class="nav-link">← Back</a>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card" style="max-width: 500px;">
+        <div class="mb-4">
+            <h1 class="auth-title">New Task<span class="dot">.</span></h1>
+            <p class="auth-subtitle">What do you need to get done?</p>
+        </div>
+
+        <div class="card p-4">
+            <form method="POST" action="{% url 'create-todo' %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">TITLE</label>
+                    <input type="text" name="title" class="form-control" placeholder="e.g. Buy groceries" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">DESCRIPTION <span style="color: var(--muted); font-size: 0.8rem;">(optional)</span></label>
+                    <textarea name="description" class="form-control" rows="3" placeholder="Add more details..."></textarea>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1">Create Task</button>
+                    <a href="{% url 'dashboard' %}" class="btn" style="background: var(--border); color: var(--text); border-radius: 10px;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

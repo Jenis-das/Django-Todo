@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — Todo{% endblock %}
+
+{% block navbar %}
+<nav class="navbar">
+    <div class="container-fluid">
+        <span class="navbar-brand">todo<span class="dot">.</span></span>
+        <div class="d-flex gap-3 align-items-center">
+            <a href="{% url 'create-todo' %}" class="btn btn-primary btn-sm">+ New Task</a>
+            <a href="{% url 'logout' %}" class="nav-link">Logout</a>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="max-width: 700px;">
+
+    <!-- Header -->
+    <div class="mb-5">
+        <h1 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -1px;">
+            My Tasks<span class="dot">.</span>
+        </h1>
+        <p style="color: var(--muted);">{{ todo|length }} task{{ todo|length|pluralize }} total</p>
+    </div>
+
+    <!-- Todo List -->
+    {% if todo %}
+        {% for t in todo %}
+        <div class="card mb-3 p-4" style="{% if t.is_completed %}opacity: 0.5;{% endif %}">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <div style="flex: 1;">
+                    <h5 style="font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.3rem;
+                        {% if t.is_completed %}text-decoration: line-through; color: var(--muted);{% endif %}">
+                        {{ t.title }}
+                    </h5>
+                    {% if t.description %}
+                    <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 0.5rem;">{{ t.description }}</p>
+                    {% endif %}
+                    <span style="font-size: 0.78rem; color: var(--muted);">{{ t.created_at }}</span>
+
+                    {% if t.is_completed %}
+                    <span class="ms-2 badge" style="background: rgba(124,108,255,0.15); color: var(--accent); font-size: 0.75rem;">Done</span>
+                    {% endif %}
+                </div>
+
+                <!-- Actions -->
+                <div class="d-flex gap-2 flex-shrink-0">
+                    {% if not t.is_completed %}
+                    <a href="{{ t.id }}/completed/" class="btn btn-sm" style="background: rgba(124,108,255,0.15); color: var(--accent); border-radius: 8px; font-size: 0.8rem;">
+                        ✓ Done
+                    </a>
+                    {% endif %}
+                    <a href="{{ t.id }}/update/" class="btn btn-sm" style="background: var(--border); color: var(--text); border-radius: 8px; font-size: 0.8rem;">
+                        Edit
+                    </a>
+                    <a href="{{ t.id }}/delete/" class="btn btn-outline-danger btn-sm" style="font-size: 0.8rem;">
+                        Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    {% else %}
+        <!-- Empty state -->
+        <div class="card p-5 text-center">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+            <h4 style="font-family: 'Syne', sans-serif; font-weight: 700;">No tasks yet</h4>
+            <p style="color: var(--muted); margin-bottom: 1.5rem;">Create your first task to get started</p>
+            <a href="{% url 'create-todo' %}" class="btn btn-primary mx-auto" style="width: fit-content;">+ New Task</a>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
